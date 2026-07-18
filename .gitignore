@@ -1,0 +1,29 @@
+# Godot generated data
+.godot/
+.import/
+export.cfg
+.godot/export_credentials.cfg
+
+# Builds and packages
+builds/
+*.apk
+*.aab
+*.ipa
+
+# Secrets and signing material
+*.keystore
+*.jks
+*.p12
+*.mobileprovision
+*.pem
+*.key
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Codex local QA artifacts
+.codex-docx-review/

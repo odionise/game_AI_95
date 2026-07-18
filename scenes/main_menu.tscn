@@ -1,0 +1,374 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/main_menu.gd" id="1_menu"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="Background" type="ColorRect" parent="."]
+mouse_filter = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.035, 0.075, 0.102, 1)
+
+[node name="AccentTop" type="ColorRect" parent="."]
+mouse_filter = 2
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 18.0
+grow_horizontal = 2
+color = Color(1, 0.788, 0.235, 1)
+
+[node name="RoadDecor" type="ColorRect" parent="."]
+mouse_filter = 2
+layout_mode = 0
+offset_left = -110.0
+offset_top = 930.0
+offset_right = 830.0
+offset_bottom = 1340.0
+rotation = -0.08
+color = Color(0.074, 0.165, 0.2, 1)
+
+[node name="RoadLineLeft" type="ColorRect" parent="RoadDecor"]
+mouse_filter = 2
+layout_mode = 0
+offset_left = 308.0
+offset_right = 320.0
+offset_bottom = 410.0
+color = Color(1, 0.969, 0.788, 0.4)
+
+[node name="RoadLineRight" type="ColorRect" parent="RoadDecor"]
+mouse_filter = 2
+layout_mode = 0
+offset_left = 620.0
+offset_right = 632.0
+offset_bottom = 410.0
+color = Color(1, 0.969, 0.788, 0.4)
+
+[node name="ContentMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 46
+theme_override_constants/margin_top = 46
+theme_override_constants/margin_right = 46
+theme_override_constants/margin_bottom = 46
+
+[node name="Center" type="CenterContainer" parent="ContentMargin"]
+layout_mode = 2
+
+[node name="MainCard" type="PanelContainer" parent="ContentMargin/Center"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(520, 0)
+layout_mode = 2
+
+[node name="Content" type="VBoxContainer" parent="ContentMargin/Center/MainCard"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Eyebrow" type="Label" parent="ContentMargin/Center/MainCard/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.565, 0.447, 1)
+theme_override_font_sizes/font_size = 18
+text = "БЕСКОНЕЧНЫЙ ДОРОЖНЫЙ РАННЕР"
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="ContentMargin/Center/MainCard/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.063, 0.137, 0.173, 1)
+theme_override_font_sizes/font_size = 66
+text = "АИ-95"
+horizontal_alignment = 1
+
+[node name="Tagline" type="Label" parent="ContentMargin/Center/MainCard/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.345, 0.443, 0.478, 1)
+theme_override_font_sizes/font_size = 21
+text = "Топливо заканчивается.\nДорога — никогда."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="StatsCard" type="PanelContainer" parent="ContentMargin/Center/MainCard/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Stats" type="HBoxContainer" parent="ContentMargin/Center/MainCard/Content/StatsCard"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="BestLabel" type="Label" parent="ContentMargin/Center/MainCard/Content/StatsCard/Stats"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.788, 0.235, 1)
+theme_override_font_sizes/font_size = 18
+text = "РЕКОРД  0.00 км"
+horizontal_alignment = 1
+
+[node name="Divider" type="VSeparator" parent="ContentMargin/Center/MainCard/Content/StatsCard/Stats"]
+layout_mode = 2
+
+[node name="TotalPointsLabel" type="Label" parent="ContentMargin/Center/MainCard/Content/StatsCard/Stats"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 1, 0.86)
+theme_override_font_sizes/font_size = 18
+text = "НАКОПЛЕНО  0"
+horizontal_alignment = 1
+
+[node name="StartButton" type="Button" parent="ContentMargin/Center/MainCard/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+text = "НАЧАТЬ ЗАЕЗД"
+
+[node name="SecondaryButtons" type="HBoxContainer" parent="ContentMargin/Center/MainCard/Content"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="HowToButton" type="Button" parent="ContentMargin/Center/MainCard/Content/SecondaryButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "КАК ИГРАТЬ"
+
+[node name="SettingsButton" type="Button" parent="ContentMargin/Center/MainCard/Content/SecondaryButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "ЗВУК"
+
+[node name="Hint" type="Label" parent="ContentMargin/Center/MainCard/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.345, 0.443, 0.478, 1)
+theme_override_font_sizes/font_size = 17
+text = "A / D · стрелки · свайп · экранные кнопки"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="TutorialOverlay" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+z_index = 20
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+color = Color(0.02, 0.055, 0.067, 0.9)
+
+[node name="Margin" type="MarginContainer" parent="TutorialOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 44
+theme_override_constants/margin_top = 44
+theme_override_constants/margin_right = 44
+theme_override_constants/margin_bottom = 44
+
+[node name="Center" type="CenterContainer" parent="TutorialOverlay/Margin"]
+layout_mode = 2
+
+[node name="TutorialPanel" type="PanelContainer" parent="TutorialOverlay/Margin/Center"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(540, 0)
+layout_mode = 2
+
+[node name="Content" type="VBoxContainer" parent="TutorialOverlay/Margin/Center/TutorialPanel"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Title" type="Label" parent="TutorialOverlay/Margin/Center/TutorialPanel/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.063, 0.137, 0.173, 1)
+theme_override_font_sizes/font_size = 34
+text = "КАК НЕ ОСТАТЬСЯ БЕЗ БЕНЗИНА"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Instructions" type="Label" parent="TutorialOverlay/Margin/Center/TutorialPanel/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.063, 0.137, 0.173, 1)
+theme_override_font_sizes/font_size = 21
+text = "1. Перестраивайся между тремя полосами.\n\n2. Собирай жёлтые канистры — бак постоянно пустеет.\n\n3. Объезжай ямы и красные автомобили. Столкновения отнимают топливо.\n\n4. Чем дальше заезд, тем выше скорость и результат."
+autowrap_mode = 2
+
+[node name="Controls" type="Label" parent="TutorialOverlay/Margin/Center/TutorialPanel/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.565, 0.447, 1)
+theme_override_font_sizes/font_size = 19
+text = "Компьютер: A/D или стрелки\nТелефон: свайп, касание или кнопки"
+horizontal_alignment = 1
+
+[node name="TutorialCloseButton" type="Button" parent="TutorialOverlay/Margin/Center/TutorialPanel/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 68)
+layout_mode = 2
+text = "ПОНЯТНО"
+
+[node name="SettingsOverlay" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+z_index = 21
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+color = Color(0.02, 0.055, 0.067, 0.9)
+
+[node name="Margin" type="MarginContainer" parent="SettingsOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 44
+theme_override_constants/margin_top = 44
+theme_override_constants/margin_right = 44
+theme_override_constants/margin_bottom = 44
+
+[node name="Center" type="CenterContainer" parent="SettingsOverlay/Margin"]
+layout_mode = 2
+
+[node name="SettingsPanel" type="PanelContainer" parent="SettingsOverlay/Margin/Center"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(540, 0)
+layout_mode = 2
+
+[node name="Content" type="VBoxContainer" parent="SettingsOverlay/Margin/Center/SettingsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Title" type="Label" parent="SettingsOverlay/Margin/Center/SettingsPanel/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.063, 0.137, 0.173, 1)
+theme_override_font_sizes/font_size = 38
+text = "ЗВУК"
+horizontal_alignment = 1
+
+[node name="MasterRow" type="HBoxContainer" parent="SettingsOverlay/Margin/Center/SettingsPanel/Content"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="SettingsOverlay/Margin/Center/SettingsPanel/Content/MasterRow"]
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.063, 0.137, 0.173, 1)
+theme_override_font_sizes/font_size = 20
+text = "Общая"
+
+[node name="MasterSlider" type="HSlider" parent="SettingsOverlay/Margin/Center/SettingsPanel/Content/MasterRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(230, 38)
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 100.0
+step = 1.0
+value = 80.0
+
+[node name="MasterValue" type="Label" parent="SettingsOverlay/Margin/Center/SettingsPanel/Content/MasterRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.063, 0.137, 0.173, 1)
+theme_override_font_sizes/font_size = 18
+text = "80%"
+horizontal_alignment = 2
+
+[node name="MusicRow" type="HBoxContainer" parent="SettingsOverlay/Margin/Center/SettingsPanel/Content"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="SettingsOverlay/Margin/Center/SettingsPanel/Content/MusicRow"]
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.063, 0.137, 0.173, 1)
+theme_override_font_sizes/font_size = 20
+text = "Музыка"
+
+[node name="MusicSlider" type="HSlider" parent="SettingsOverlay/Margin/Center/SettingsPanel/Content/MusicRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(230, 38)
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 100.0
+step = 1.0
+value = 70.0
+
+[node name="MusicValue" type="Label" parent="SettingsOverlay/Margin/Center/SettingsPanel/Content/MusicRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.063, 0.137, 0.173, 1)
+theme_override_font_sizes/font_size = 18
+text = "70%"
+horizontal_alignment = 2
+
+[node name="SfxRow" type="HBoxContainer" parent="SettingsOverlay/Margin/Center/SettingsPanel/Content"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="SettingsOverlay/Margin/Center/SettingsPanel/Content/SfxRow"]
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.063, 0.137, 0.173, 1)
+theme_override_font_sizes/font_size = 20
+text = "Эффекты"
+
+[node name="SfxSlider" type="HSlider" parent="SettingsOverlay/Margin/Center/SettingsPanel/Content/SfxRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(230, 38)
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 100.0
+step = 1.0
+value = 90.0
+
+[node name="SfxValue" type="Label" parent="SettingsOverlay/Margin/Center/SettingsPanel/Content/SfxRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.063, 0.137, 0.173, 1)
+theme_override_font_sizes/font_size = 18
+text = "90%"
+horizontal_alignment = 2
+
+[node name="Note" type="Label" parent="SettingsOverlay/Margin/Center/SettingsPanel/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.345, 0.443, 0.478, 1)
+theme_override_font_sizes/font_size = 17
+text = "Настройки сохраняются. Аудиофайлы будут добавлены после проверки игрового цикла."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="SettingsCloseButton" type="Button" parent="SettingsOverlay/Margin/Center/SettingsPanel/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 68)
+layout_mode = 2
+text = "ГОТОВО"
